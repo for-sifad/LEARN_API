@@ -7,12 +7,21 @@ const loadPosts = () => {
 };
 
 const displayPosts = (posts => {
+    const parent = document.getElementById('posts-container');
+    parent.innerHTML = ''
+
     posts.forEach(post => {
-        const parent = document.getElementById('posts-container');
+        const div = document.createElement('div');
+        div.innerHTML = `
+        <div class="card">
+            <h2 class="id">${post.id}</h2>
+            <h3 class="title">${post.title}</h2>
+                <h5 class="description">${post.body}</h5>
+        </div>
+        `;
 
-        const li = document.createElement('li');
-        li.innerText = post.title;
-
-        parent.appendChild(li);
+        parent.appendChild(div);
     });
 });
+
+loadPosts();
